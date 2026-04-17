@@ -1,0 +1,44 @@
+# Raw packet captures stay local. Do not commit.
+*.pcap
+*.pcapng
+*.cap
+*.raw
+
+# Wireshark temp files
+*.tmp
+*.ntar
+*.pcap.gz
+
+# Local OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local notes / scratch that should not go public
+scratch/
+notes-local.md
+*.private.md
+
+# Generated summary can be regenerated from CSVs; commit it if you want,
+# or ignore it if you prefer to keep it ephemeral.
+# data/summary.json
+
+# Machine-specific config
+.env
+.env.local
