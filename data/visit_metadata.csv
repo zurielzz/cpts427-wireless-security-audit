@@ -1,0 +1,5 @@
+visit_id,location_code,visit_date,time_window,indoor,crowd_level,capture_device,joined_network,beacons_count,probe_req_count,probe_resp_count,auth_count,assoc_count,deauth_disassoc_count,probing_macs_total,probing_macs_randomized,notes
+LA-V1,A,2026-04-18,14:00-14:25,true,high,Laptop + USB monitor-mode adapter,none,0,0,0,0,0,0,0,0,placeholder row replace with real capture
+LA-V2,A,2026-04-19,10:30-11:00,true,medium,Laptop + USB monitor-mode adapter,WSU-Guest,0,0,0,0,0,0,0,0,placeholder row replace with real capture
+LB-V1,B,2026-04-18,16:00-16:25,true,medium,Laptop + USB monitor-mode adapter,none,0,0,0,0,0,0,0,0,placeholder row replace with real capture
+LB-V2,B,2026-04-20,09:00-09:30,true,low,Laptop + USB monitor-mode adapter,CafeGuest,0,0,0,0,0,0,0,0,placeholder row replace with real capture

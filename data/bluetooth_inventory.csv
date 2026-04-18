@@ -1,0 +1,13 @@
+visit_id,category,count_observed,identifiable_name_count,persistent_across_window,notes
+LA-V1,audio,0,0,0,placeholder row replace with real observation
+LA-V1,wearable,0,0,0,placeholder row replace with real observation
+LA-V1,phone,0,0,0,placeholder row replace with real observation
+LA-V1,laptop,0,0,0,placeholder row replace with real observation
+LA-V1,peripheral,0,0,0,placeholder row replace with real observation
+LA-V1,unknown,0,0,0,placeholder row replace with real observation
+LB-V1,audio,0,0,0,placeholder row replace with real observation
+LB-V1,wearable,0,0,0,placeholder row replace with real observation
+LB-V1,phone,0,0,0,placeholder row replace with real observation
+LB-V1,laptop,0,0,0,placeholder row replace with real observation
+LB-V1,peripheral,0,0,0,placeholder row replace with real observation
+LB-V1,unknown,0,0,0,placeholder row replace with real observation

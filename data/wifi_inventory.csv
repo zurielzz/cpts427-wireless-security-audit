@@ -1,0 +1,6 @@
+visit_id,ssid,bssid_oui,band,channel,rssi_dbm,security,pmf,captive_portal_observed,hidden_ssid,notes
+LA-V1,eduroam,00:00:00,5,36,-55,WPA2-Enterprise,required,false,false,placeholder row replace with real observation
+LA-V1,WSU-Guest,00:00:00,5,36,-58,Open,disabled,true,false,placeholder row replace with real observation
+LA-V1,WSU,00:00:00,5,149,-62,WPA2-Enterprise,capable,false,false,placeholder row replace with real observation
+LB-V1,CafeGuest,00:00:00,2.4,6,-47,Open,disabled,true,false,placeholder row replace with real observation
+LB-V1,<hidden>,00:00:00,2.4,11,-78,Unknown,unknown,false,true,placeholder row replace with real observation
