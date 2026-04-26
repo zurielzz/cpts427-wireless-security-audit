@@ -1,7 +1,2 @@
 # No third-party dependencies required.
-# scripts/summarize_results.py uses only the Python 3.9+ standard library.
-#
-# If you later want prettier tables, you can optionally install:
-#   pandas
-#   tabulate
-# But the script works without them.
+# Python 3.9+ standard library.

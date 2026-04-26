@@ -1,0 +1,102 @@
+{
+  "bluetooth": {
+    "A": {
+      "avg_per_visit": 71.0,
+      "by_category": {
+        "audio": 5,
+        "laptop": 7,
+        "peripheral": 6,
+        "phone": 25,
+        "unknown": 97,
+        "wearable": 2
+      },
+      "identifiable_name_count": 0,
+      "persistent_across_window_count": 5,
+      "total_bluetooth_advertisers_observed": 142,
+      "visits_represented": 2
+    },
+    "B": {
+      "avg_per_visit": 116.5,
+      "by_category": {
+        "audio": 9,
+        "laptop": 8,
+        "peripheral": 8,
+        "phone": 65,
+        "unknown": 140,
+        "wearable": 3
+      },
+      "identifiable_name_count": 0,
+      "persistent_across_window_count": 5,
+      "total_bluetooth_advertisers_observed": 233,
+      "visits_represented": 2
+    }
+  },
+  "management": {
+    "A": {
+      "assoc": 0,
+      "auth": 0,
+      "beacons": 0,
+      "deauth_disassoc": 0,
+      "probe_req": 0,
+      "probe_resp": 0,
+      "probing_macs_randomized": 0,
+      "probing_macs_randomized_pct": null,
+      "probing_macs_total": 0,
+      "visits": 2
+    },
+    "B": {
+      "assoc": 0,
+      "auth": 0,
+      "beacons": 0,
+      "deauth_disassoc": 0,
+      "probe_req": 0,
+      "probe_resp": 0,
+      "probing_macs_randomized": 0,
+      "probing_macs_randomized_pct": null,
+      "probing_macs_total": 0,
+      "visits": 2
+    }
+  },
+  "wifi": {
+    "A": {
+      "band_counts": {
+        "2.4": 10,
+        "5": 7,
+        "6": 2
+      },
+      "captive_portal_observations": 2,
+      "distinct_ssid_count": 3,
+      "hidden_ssid_observations": 0,
+      "pmf_counts": {
+        "disabled": 7,
+        "required": 7,
+        "unknown": 5
+      },
+      "security_counts": {
+        "Open": 7,
+        "Unknown": 2,
+        "WPA2-Enterprise": 7,
+        "WPA2-Personal": 3
+      },
+      "total_observations": 19
+    },
+    "B": {
+      "band_counts": {
+        "2.4": 7,
+        "5": 10
+      },
+      "captive_portal_observations": 0,
+      "distinct_ssid_count": 2,
+      "hidden_ssid_observations": 0,
+      "pmf_counts": {
+        "disabled": 7,
+        "unknown": 10
+      },
+      "security_counts": {
+        "Open": 7,
+        "WPA2-Personal": 10
+      },
+      "total_observations": 17
+    }
+  }
+}

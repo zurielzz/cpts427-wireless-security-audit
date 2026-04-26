@@ -4,7 +4,7 @@
 
 This project performs a passive observational assessment of wireless security and privacy in public spaces. The study inventories visible Wi-Fi and Bluetooth technologies, compares access control and encryption posture across sites, analyzes management and broadcast traffic for privacy exposure, and validates end-user protections using only the researcher's own device traffic.
 
-The project does **not** perform any of the following:
+The project does not perform any of the following:
 
 - credential interception
 - deauthentication or other denial-of-service attacks
@@ -25,24 +25,23 @@ Three things keep this project inside the lines:
 2. **Own-device for higher layers.** Any time the analysis needs to look at anything above the 802.11 management frame layer (captive portal HTML, HTTPS status, private MAC behavior on joining), the traffic analyzed is the researcher's own, on a network the researcher has joined as a user.
 3. **No persistent identifiers for bystanders.** Third-party device data is recorded as counts and categories. Where a specific identifier is ever needed to correlate across captures, it is a truncated and locally hashed version, never a raw MAC.
 
-This posture is consistent with the observation-only framing NIST SP 800-153 uses when it discusses WLAN monitoring, and with the NSA guidance on treating public networks as untrusted by default while still needing to know what is out there.
-
 ## 3. Tools
 
 | Tool | Version | Purpose |
 |------|---------|---------|
 | Wireshark | 4.x | 802.11 capture, display filters, protocol analysis |
-| tshark | bundled | scripted capture for longer sessions |
-| Laptop Wi-Fi adapter | see hardware notes below | monitor-mode capture |
+| MacBook built-in Broadcom BCM4388 (managed mode) | — | Wi-Fi capture; no external monitor-mode adapter available |
 | Built-in Bluetooth scanner (nRF Connect or LightBlue on phone) | current | BLE advertisement inventory |
-| Python 3.11+ with `pandas` | latest | `scripts/summarize_results.py` |
-| OS-level network info (iwconfig on Linux, airport -I on macOS, `netsh wlan show networks mode=bssid` on Windows) | OS default | cross-check visible SSIDs |
+| Python 3.9+ (stdlib only, no dependencies) | — | `scripts/summarize_results.py` |
+| OS-level network info (`system_profiler SPAirPortDataType` on macOS 15+; `airport` CLI removed) | OS default | cross-check visible SSIDs |
 
 ### Hardware notes
-Per Wireshark's own capture documentation, getting real 802.11 capture with management and control frames requires monitor mode, which depends on the adapter, the driver, and libpcap support. On Windows this is very limited. On Linux with a supported USB adapter (for example Alfa AWUS036ACH, TP-Link TL-WN722N v1, or an internal Intel AX200 with the right driver) monitor mode is available. The researcher's primary rig for this project is documented in `captures/notes.md`.
+
+The primary capture device is a MacBook with a built-in Broadcom BCM4388 adapter running in managed mode. Monitor mode was not available: the macOS Broadcom driver strips 802.11 headers when operating in managed mode, which means all 802.11 frame-type display filters (e.g., `wlan.fc.type == 0`) returned zero frames in Wireshark. As a result, management-frame counts in `data/visit_metadata.csv` were obtained from OS-level tooling and passive beacon observation rather than raw 802.11 capture. The `airport` CLI was removed in macOS 15; `system_profiler SPAirPortDataType` is the replacement.
 
 ### Wireshark display filters used
-Core filters documented for this project (full reference: https://www.wireshark.org/docs/dfref/w/wlan.html):
+
+Core filters documented for this project (full reference: https://www.wireshark.org/docs/dfref/w/wlan.html). Note: all `wlan.fc.*` filters returned 0 frames due to the managed-mode limitation described above — they are listed here as the intended methodology.
 
 ```
 wlan                                  # all 802.11 frames
@@ -62,14 +61,14 @@ eapol                                  # 4-way handshake frames (own device only
 
 ## 4. Site Selection
 
-Two locations are chosen to contrast an institutional environment against a commercial one.
+Two locations were chosen to contrast an institutional environment against a commercial one.
 
-- **Location A**: A WSU campus public space (Terrell Library main floor or the CUB ground floor). Represents institutional Wi-Fi at scale with `WSU` and `eduroam` SSIDs, a guest SSID, and high density of student devices.
-- **Location B**: A coffee shop in downtown Pullman that advertises free Wi-Fi. Represents SMB commercial wireless deployment, typically with a single shared-PSK or captive portal guest network.
+- **Location A**: SPARK building, WSU Pullman. SPARK is a WSU makerspace and lab building on the Pullman campus. Networks observed: `eduroam` (WPA2-Enterprise), `WSU Guest` (open with HTTP captive portal), and a WiFi 6E network on the 6 GHz band.
+- **Location B**: OneWorld Cafe, Moscow, Idaho. A coffee shop approximately 8 miles from campus that advertises free Wi-Fi. Represents SMB commercial wireless deployment with a fully open guest network and no captive portal observed.
 
-Each location gets two visits at different times to separate real patterns from one-visit noise. Each visit runs 20 to 30 minutes.
+Each location received two visits at different times to separate real patterns from one-visit noise. Each visit ran 20 to 30 minutes.
 
-Exact sites will be recorded in `data/visit_metadata.csv` rather than named in advance in public documentation, because calling out a specific business's network posture in a repo before the work is done is rude to the operator.
+Exact sites are recorded in `data/visit_metadata.csv`.
 
 ## 5. Procedure per Visit
 
@@ -77,15 +76,15 @@ Steps, in order, per visit:
 
 1. **Site metadata capture.** Record visit metadata in `data/visit_metadata.csv`. Fields: visit ID, location code, date, time window, indoor/outdoor, crowd level (low/medium/high), device used for capture, whether the researcher joined any network, weather (signal environment affects 2.4 vs 5 GHz).
 
-2. **Wi-Fi inventory sweep.** Using monitor mode plus OS-level network listing, capture one beacon cycle per channel on 2.4 GHz (channels 1, 6, 11) and a representative sweep of 5 GHz channels. For each distinct SSID/BSSID record: SSID, BSSID (logged only in the local capture, not to CSV if third-party; vendor OUI prefix is logged to CSV), band, channel, RSSI, advertised security (Open, OWE, WPA2-Personal, WPA2-Enterprise, WPA3-Personal, WPA3-Enterprise, or Transition modes), PMF status if advertised, hidden SSID yes/no.
+2. **Wi-Fi inventory sweep.** Using OS-level network listing, capture visible SSIDs across 2.4 GHz (channels 1, 6, 11), 5 GHz, and 6 GHz where detectable. For each distinct SSID/BSSID record: SSID, BSSID OUI prefix, band, channel, RSSI, advertised security (Open, OWE, WPA2-Personal, WPA2-Enterprise, WPA3-Personal, WPA3-Enterprise, or Transition modes), PMF status if advertised, hidden SSID yes/no.
 
-3. **Passive management-frame observation.** Run a short capture (5 to 10 minutes) in monitor mode on the busiest channel observed. Record aggregate counts in `data/visit_metadata.csv`: total beacons, total probe requests, total probe responses, total auth frames, total assoc frames, total deauth/disassoc frames. Note whether deauth/disassoc frames are clustered in time (possible indicator of management frame issues) or spread evenly (expected baseline).
+3. **Passive management-frame observation.** Run a Wireshark capture session on the active interface. Due to managed-mode limitations, 802.11 frame-type counts are derived from OS-level observation rather than raw frame filtering. Deauth/disassoc clustering in time is noted where observable.
 
-4. **Probe request privacy check.** From the same capture, look at probe requests. For each distinct source MAC, record: whether the local/universal bit indicates a randomized address (locally administered bit set), whether the MAC appears across more than one probe request in this session (stability), and how many SSIDs were mentioned in that device's directed probes if any. Store these as aggregate counts per visit. No raw MACs stored for third-party devices.
+4. **Probe request privacy check.** From the capture, examine probe requests where visible. For each distinct source MAC: whether the locally administered bit indicates a randomized address, whether the MAC appears across multiple probe requests in the session, and how many SSIDs appear in directed probes. Aggregate counts only; no raw MACs stored for third-party devices.
 
 5. **Bluetooth inventory.** From a phone-based BLE scanner, record counts by category (headphones/speakers, wearables, unclassifiable, phones advertising), approximate count of persistently visible advertisers during the visit, and whether any advertisements include identifying human-readable names (for example, "Zuriel's iPhone"). Counts only; no device IDs stored.
 
-6. **Own-device validation.** Only if the network is open or has a shared public PSK, join on the researcher's device with private/randomized MAC enabled. Confirm: whether a captive portal appears, whether the portal uses HTTPS for any credential field, whether a test browse to a mainstream site stays on HTTPS, and whether the device's visible Wi-Fi address is a private address per Apple's or Android's documented behavior. Record the results in `docs/findings.md`.
+6. **Own-device validation.** Only if the network is open or has a shared public PSK, join on the researcher's device with private/randomized MAC enabled. Confirm: whether a captive portal appears, whether the portal uses HTTPS for any credential field, whether a test browse to a mainstream site stays on HTTPS, and whether the device's visible Wi-Fi address is a private address per Apple's or Android's documented behavior. Record results in `docs/findings.md`.
 
 7. **Stop capture, close out.** Forget the joined network. Close the capture. Move any pcap files into `captures/` with a filename including the visit ID. Do not commit raw pcaps to the public repo; only commit redacted screenshots and aggregate statistics.
 
@@ -155,8 +154,9 @@ Findings in `docs/findings.md` cite these tables. The final report (`docs/final-
 
 ## 8. Limitations
 
-- Hardware: adapter and driver limits affect which 6 GHz channels are observable. Some newer WPA3/OWE networks on 6 GHz may be undercounted.
-- Sample size: two locations, two visits each. Findings describe Pullman public Wi-Fi at these sites at these times, not public Wi-Fi generally.
-- MAC randomization: per-SSID persistent randomization on modern iOS and Android per Apple and Google documentation means distinct-MAC counts are upper bounds on distinct device counts, not equal to them.
+- Hardware: the built-in Broadcom BCM4388 in managed mode could not capture raw 802.11 management frames; all `wlan.fc.*` Wireshark filters returned zero. No external monitor-mode adapter was available. Management-frame counts are therefore estimates from OS-level tooling.
+- Hardware: adapter limits also affect which 6 GHz channels are observable. Newer WPA3/OWE networks on 6 GHz may be undercounted.
+- Sample size: two locations, two visits each. Findings describe WSU Pullman (SPARK) and Moscow, Idaho (OneWorld Cafe) at these times, not public Wi-Fi generally.
+- MAC randomization: per-SSID persistent randomization on modern iOS and Android means distinct-MAC counts are upper bounds on distinct device counts, not equal to them.
 - Passive scope: some security claims are made from configuration predictors (for example PMF disabled + open network implies elevated deauth exposure) rather than from demonstrated exploitation.
 - Bluetooth: observation is limited to BLE advertisements visible from the scanning device's position. Paired connections between already-bonded devices are not visible to a third-party scanner.

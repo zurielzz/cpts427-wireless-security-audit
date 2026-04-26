@@ -35,10 +35,6 @@ scratch/
 notes-local.md
 *.private.md
 
-# Generated summary can be regenerated from CSVs; commit it if you want,
-# or ignore it if you prefer to keep it ephemeral.
-# data/summary.json
-
 # Machine-specific config
 .env
 .env.local

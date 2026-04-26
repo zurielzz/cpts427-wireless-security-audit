@@ -1,13 +1,25 @@
 visit_id,category,count_observed,identifiable_name_count,persistent_across_window,notes
-LA-V1,audio,0,0,0,placeholder row replace with real observation
-LA-V1,wearable,0,0,0,placeholder row replace with real observation
-LA-V1,phone,0,0,0,placeholder row replace with real observation
-LA-V1,laptop,0,0,0,placeholder row replace with real observation
-LA-V1,peripheral,0,0,0,placeholder row replace with real observation
-LA-V1,unknown,0,0,0,placeholder row replace with real observation
-LB-V1,audio,0,0,0,placeholder row replace with real observation
-LB-V1,wearable,0,0,0,placeholder row replace with real observation
-LB-V1,phone,0,0,0,placeholder row replace with real observation
-LB-V1,laptop,0,0,0,placeholder row replace with real observation
-LB-V1,peripheral,0,0,0,placeholder row replace with real observation
-LB-V1,unknown,0,0,0,placeholder row replace with real observation
+LB-V2,audio,4,0,0,Live music event in progress; no named audio devices visible (LE_WH-1000XM4 from LB-V1 not present); unnamed advertisers estimated as earbuds/speakers
+LB-V2,wearable,1,0,0,Instinct 2 Solar is researcher's own Garmin watch (own device; excluded from bystander count); 1 remaining unnamed bystander wearable
+LB-V2,phone,30,0,0,All unnamed; consistent with iOS/Android BLE privacy; lower count than LB-V1 consistent with fewer patrons on devices during music event
+LB-V2,laptop,3,0,1,Zuriel's MacBook Air visible by name via BLE — own device name leaking over Bluetooth same as MDNS leak observed in Wi-Fi capture; remainder unnamed
+LB-V2,peripheral,3,0,1,Govee_H612F_4206 confirmed persistent across both LB-V1 and LB-V2 — confirmed cafe fixture; no Govee_H612F_2C46 visible this visit
+LB-V2,unknown,133,0,0,175 total BLE advertisers detected in first 34 seconds per LightBlue log (18:23:44-18:24:16); high count likely reflects BLE MAC address rotation — same physical devices appearing as new identifiers; demonstrates BLE privacy rotation working but inflates raw counts
+LA-V1,audio,3,0,0,All unnamed; low count consistent with ~6-7 occupants; no named audio devices
+LA-V1,wearable,1,0,0,Instinct 2 Solar is researcher's own Garmin watch (own device; excluded from bystander count); 1 remaining unnamed bystander wearable; low count consistent with weekend evening low occupancy
+LA-V1,phone,15,0,0,All unnamed; iOS/Android BLE privacy active; estimate based on ~6-7 visible people with phones
+LA-V1,laptop,4,0,1,Zuriel's MacBook Air visible by name (own device BLE advertisement — name leak same as LB visits); ~3 others unnamed
+LA-V1,peripheral,2,0,1,50315-WSU-Digi-Room-WA — WSU institutional BLE device (digital room display/signage system in SPARK); persistent across both LA visits; institutional contrast to consumer devices at Location B; no personal name
+LA-V1,unknown,48,0,0,74 total BLE advertisers in first 23 seconds per LightBlue log (19:37:58-19:38:15); growth slowed significantly after initial burst — low occupancy; far fewer than LB-V2 (175); BLE address rotation accounts for some inflation
+LA-V2,audio,2,0,0,All unnamed; even fewer than LA-V1 consistent with ~3-4 occupants
+LA-V2,wearable,1,0,0,Instinct 2 Solar is researcher's own Garmin watch (own device; excluded from bystander count); 1 remaining unnamed bystander wearable; own watch present across all 4 visits
+LA-V2,phone,10,0,0,All unnamed; ~3-4 people present; BLE privacy active
+LA-V2,laptop,3,0,1,Zuriel's MacBook Air visible by name again — consistent BLE name leak across all 4 visits; ~2 others unnamed
+LA-V2,peripheral,4,0,2,50315-WSU-Digi-Room-WA confirmed persistent across both LA visits — fixed WSU infrastructure; Holland 150 Test Kitchen — WSU institutional BLE device (lab/kitchen appliance in SPARK building); FS-83D0D0 — IoT device (smart button or sensor); 0 personal names
+LA-V2,unknown,49,0,0,70 total BLE advertisers in 36 seconds per LightBlue log (20:08:48-20:09:22); nearly identical to LA-V1 (74) despite fewer people — confirms institutional BLE infrastructure baseline; growth plateau earlier than LA-V1
+LB-V1,audio,5,0,1,1 named: LE_WH-1000XM4 (Sony WH-1000XM4 headphones); remainder unnamed; no personal names; ~4 unnamed estimated as earbuds/speakers based on signal pattern
+LB-V1,wearable,2,0,0,"All unnamed bystander wearables; Instinct 2 Solar is researcher's own Garmin watch (own device, excluded from bystander count)"
+LB-V1,phone,35,0,0,All unnamed; consistent with iOS/Android BLE privacy suppressing device names; high turnover suggesting transient patrons
+LB-V1,laptop,5,0,0,All unnamed; estimated from signal strength and persistence patterns
+LB-V1,peripheral,5,0,2,Named: Govee_H612F_4206 and Govee_H612F_2C46 (smart LED lights; likely cafe fixtures; persistent entire visit); Apple Pencil (unnamed owner); no personal names exposed
+LB-V1,unknown,7,0,0,Unnamed advertisers not attributable to a category; likely mix of IoT sensors and phones with aggressive privacy settings

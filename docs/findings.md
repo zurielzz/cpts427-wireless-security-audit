@@ -1,160 +1,105 @@
 # Findings
 
-This document records what was actually observed at each site and what those observations mean. Numbers in tables are filled in from `data/*.csv` via `scripts/summarize_results.py`. Narrative sections interpret the numbers.
+## 1. Summary
 
----
+The SPARK and OneWorld Cafe showed very different public wireless setups. The SPARK had a stronger institutional setup with eduroam, WPA2 Enterprise and PMF required, while OneWorld Cafe used a fully open guest network with no WPA, no OWE and no captive portal.
 
-## 1. Summary Table
+The main finding is that public wireless risk today is not mainly about stolen passwords. The bigger issues are open network design, exposed metadata, weak access control, device name leaks and the gap between what users think is secure and what the network actually protects.
 
-| Metric | Location A (Campus) | Location B (Coffee Shop) |
-|---|---|---|
-| Visits | 2 | 2 |
-| Distinct SSIDs observed | _fill from summary_ | _fill from summary_ |
-| Open networks | _N_ | _N_ |
-| OWE / Enhanced Open | _N_ | _N_ |
-| WPA2-Personal | _N_ | _N_ |
-| WPA2-Enterprise | _N_ | _N_ |
-| WPA3 (any) | _N_ | _N_ |
-| Captive portal observed | yes/no | yes/no |
-| Hidden SSIDs | _N_ | _N_ |
-| Bluetooth advertisers (avg per visit) | _N_ | _N_ |
-| BLE advertisers with identifiable human names | _N_ | _N_ |
-| Probing MACs total | _N_ | _N_ |
-| Probing MACs with LAA bit (likely randomized) | _N_ (_xx%_) | _N_ (_xx%_) |
+## 2. WiFi Inventory by Location
 
-Each cell is sourced from `scripts/summarize_results.py` run against the three CSVs in `data/`.
+### 2.1 Location A: The SPARK, WSU Pullman
 
----
+WSU matched what I expected from a campus network. It had eduroam with WPA2 Enterprise, per user login and PMF required, which made it the strongest security setup in this study. The SPARK also showed WiFi 6E on 6 GHz, which made it the most advanced wireless deployment I observed.
 
-## 2. Wi-Fi Inventory by Location
+WSU Guest was weaker because it used an open network with a captive portal. The portal appeared over HTTP instead of HTTPS, so a user accepting terms or entering information would be doing that over an unencrypted page. That is an operator side issue because the portal should be served through HTTPS.
 
-### 2.1 Location A (Campus)
+The 6 GHz network showed that WSU has newer WiFi 6E infrastructure. macOS did not report the security mode, so I could not confirm whether it was WPA3 or OWE. Based on the rest of WSU’s setup, it is likely using a stronger modern security option, but that cannot be proven from the scan alone.
 
-Expected pattern based on typical WSU deployment: an `eduroam` enterprise SSID using WPA2-Enterprise with 802.1X, a general-campus SSID also using WPA2-Enterprise, a guest SSID using a captive portal on top of open authentication, and a trailing long tail of student personal hotspots. The following table reports what was actually seen after two visits:
+### 2.2 Location B: OneWorld Cafe, Moscow Idaho
 
-| SSID | Security | Band(s) | PMF | Notes |
-|---|---|---|---|---|
-| _fill_ | _fill_ | _fill_ | _fill_ | _fill_ |
+OneWorld Cafe had the weakest access control model in the study. Its guest network was completely open with no WPA, no OWE and no captive portal. Any device in range could join the network and the wireless medium was not protected.
 
-Narrative points to write up here once data is in:
-- whether the institutional SSIDs advertise PMF required or only capable
-- whether the guest network is OWE or open with captive portal
-- whether any legacy WPA2-TKIP or WEP was observed (would be surprising in 2026)
-- whether 6 GHz / WPA3 is in use at all
+The capture also showed ARP and NBNS traffic from other devices on the same subnet. This means client isolation was not enabled and devices on the network could see each other at layer 2. That creates unnecessary exposure because guests should not be visible to other guests on a public network.
 
-### 2.2 Location B (Coffee Shop)
+The network also leaked device names through mDNS. My MacBook broadcast “Zuriel’s MacBook Air” through AirPlay and RAOP services to the whole subnet. This matters because MAC randomization can hide a hardware address, but it does not stop a device from leaking its name through other services.
 
-Expected pattern based on typical SMB commercial Wi-Fi: one shared-PSK guest SSID or one open + captive portal SSID, plus nearby residential noise from apartments above or next to the shop.
-
-| SSID | Security | Band(s) | PMF | Notes |
-|---|---|---|---|---|
-| _fill_ | _fill_ | _fill_ | _fill_ | _fill_ |
-
-Narrative points to write up here:
-- whether the guest network is truly open or uses a shared PSK printed on a menu card
-- captive portal HTTPS posture (is the portal page itself served over HTTPS)
-- whether devices left over from the landlord's old tenant are still broadcasting
-- vendor diversity of residential/neighbor APs by OUI
-
----
+The hardware appeared to be Cisco or Meraki, which can support stronger options like WPA3 and OWE. That means the weak setup was most likely a configuration choice, not a hardware limitation.
 
 ## 3. Management and Probe Traffic
 
-Aggregate counts from the passive management-frame capture window at each visit. Detailed filter definitions are in `docs/methodology.md` section 3.
+The management frame results were limited by the capture hardware. macOS 15 with the built in Broadcom BCM4388 adapter only allowed managed mode, so Wireshark did not receive full 802.11 headers. Because of that, filters for beacons, probe requests, authentication, association and deauthentication frames all returned zero.
 
-| Visit | Beacons | Probe Req | Probe Resp | Auth | Assoc | Deauth/Disassoc |
-|---|---|---|---|---|---|---|
-| LA-V1 | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ |
-| LA-V2 | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ |
-| LB-V1 | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ |
-| LB-V2 | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ |
+This does not mean the networks had no wireless traffic. Ethernet layer captures showed active traffic, especially at the SPARK and during the second OneWorld visit. The zero counts are a capture limitation, not a sign that the environment was quiet.
 
 ### 3.1 Probe Request Privacy
 
-This is the most concrete privacy measurement in the project. Per-visit breakdown of probing MAC addresses:
+Probe request MAC analysis could not be completed because monitor mode was unavailable. Without monitor mode, Wireshark could not see the probe request frames needed for that part of the analysis.
 
-| Visit | Distinct probing MACs | With LAA bit set (likely randomized) | Pct |
-|---|---|---|---|
-| LA-V1 | _fill_ | _fill_ | _fill_ |
-| LA-V2 | _fill_ | _fill_ | _fill_ |
-| LB-V1 | _fill_ | _fill_ | _fill_ |
-| LB-V2 | _fill_ | _fill_ | _fill_ |
+As a partial substitute, I confirmed that my own device used a randomized MAC address on the OneWorld guest network. The private WiFi setting showed “Rotating,” which is the strongest mode for weak or open networks. This supports the idea that modern devices use MAC privacy features by default.
 
-Interpretation:
+Bluetooth results showed a similar pattern. At OneWorld Cafe, LightBlue saw far more BLE advertisers than the number of people in the room. This likely happened because phones rotate BLE addresses, which makes one physical device appear as multiple temporary identifiers.
 
-Modern iOS and Android default to randomizing MAC addresses when connecting to Wi-Fi networks. Apple's private Wi-Fi address feature is on by default, and on networks using weak or no security the device even rotates that private address over time. Android has defaulted to persistent randomization per SSID since Android 10.
+### 3.2 Deauthentication and Disassociation Traffic
 
-In practical terms: if our observed randomized-MAC percentage is significantly below what modern OS defaults would predict (a large majority), that implies a notable fraction of devices in the environment are either older, intentionally configured with randomization off, or not mobile (laptops without the feature, IoT devices, legacy hardware).
-
-### 3.2 Deauth/Disassoc Traffic
-
-A baseline amount of deauthentication and disassociation is normal in any dense wireless environment. Clustered deauth frames could indicate either a misbehaving client, a neighboring AP driving clients off for load reasons, or a rogue actor. The project reports the counts and whether they look clustered or spread, but does not claim a deauth attack unless the pattern is unambiguous; passive observation alone is not enough to attribute cause.
-
----
+A small amount of deauthentication and disassociation traffic can be normal in busy wireless environments. Since this project could not capture full 802.11 management frames, it does not claim that any deauthentication attack occurred. Passive observation alone would not be enough to prove that unless the pattern was very clear.
 
 ## 4. Bluetooth Inventory
 
-| Visit | Audio | Wearable | Phone | Laptop | Peripheral | Unknown | Identifiable names |
-|---|---|---|---|---|---|---|---|
-| LA-V1 | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ |
-| LA-V2 | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ |
-| LB-V1 | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ |
-| LB-V2 | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ | _fill_ |
+Bluetooth activity was visible at both locations, but the type of activity was different. The SPARK showed signs of fixed institutional devices, while OneWorld Cafe showed more consumer devices and smart home style hardware.
 
-Bluetooth context: NIST SP 800-121 Rev. 2 treats Bluetooth as a distinct security domain precisely because it is designed for short-range personal area networking with its own security modes and pairing mechanisms. NSA guidance on securing wireless devices in public settings is explicit that leaving Bluetooth on in public increases exposure and that users should disable it when it is not being actively used.
+No bystander personal names were observed across the four visits. That suggests modern phones are doing a decent job of hiding personal names in BLE advertisements. My own MacBook still advertised “Zuriel’s MacBook Air,” which shows that laptops can still leak a personal device name.
 
-Takeaways to develop from the data:
-- How many Bluetooth advertisers are persistently visible across a 20 minute window, which is a proxy for ambient passive-tracking risk.
-- How many advertisements include human-identifiable names. This is a direct privacy leak created by user defaults on AirPods, headphones, and personal laptops, and it is entirely avoidable by renaming devices.
+Some named Bluetooth devices were model names or infrastructure devices, not personal names. Examples included Sony headphones, Govee light strips, WSU room displays and other fixed equipment. Persistent devices like Govee lights or WSU displays could be tracked across visits by anyone scanning nearby.
 
----
+Bluetooth should be treated as its own security issue, not just a side note to WiFi. It has its own pairing, advertising and tracking risks. Public users should turn off Bluetooth when they are not using it, especially in crowded public spaces.
 
-## 5. Security Misconception Versus Reality
+## 5. Security Misconceptions Versus Reality
 
-This section is one of the strongest places in the report for the "Security Misconceptions" course theme. Each entry below pairs a common belief with what the observations and current guidance actually support.
+### 5.1 “Public WiFi will steal your password”
 
-### 5.1 "Public Wi-Fi will steal your password"
+This idea is outdated. Most websites and apps use HTTPS now, so normal login traffic is usually encrypted. Public WiFi can still be risky, but the old idea that anyone nearby can easily steal every password is not the main threat anymore.
 
-Outdated framing. Federal Trade Commission consumer guidance from its Consumer Advice site directly states that because of the widespread use of encryption, connecting through a public Wi-Fi network is usually safe. The old "hop on the coffee shop Wi-Fi and someone snoops your login" scenario assumed application traffic was plaintext. In 2026 the vast majority of sites and apps use HTTPS, and session login pages are encrypted end to end.
+### 5.2 “HTTPS solves everything”
 
-### 5.2 "HTTPS solves everything"
+HTTPS helps a lot, but it does not solve every wireless security issue. It protects the content between the browser and the server, but it does not hide all metadata, stop captive portal problems or prevent evil twin access points. Public networks should still be treated as untrusted.
 
-Also wrong, just from the opposite direction. NSA guidance on securing wireless devices in public settings still treats public Wi-Fi as high risk, specifically calling out malicious access points (evil twins), network eavesdropping on anything that is not encrypted, and man-in-the-middle attacks when threat actors share the network. HTTPS protects the content of the connection between the browser and the server. It does not hide which servers are being contacted from anyone sharing the radio medium, does not protect against captive portal manipulation, and does not prevent an attacker with the right access from impersonating an access point.
+### 5.3 “A WiFi password means the network is secure”
 
-### 5.3 "A password on the Wi-Fi means it's secure"
+A password helps, but it does not automatically make a public network safe. On a shared password network, everyone with the password can still be on the same local network. WPA2 Personal protects against outsiders, but it does not separate customers from each other.
 
-Partial truth. A shared PSK network is not protected from other users on the same network who also know the PSK. A WPA2-Personal guest network at a coffee shop where the password is on a chalkboard provides encryption of the wireless medium against passers-by outside the shop, but it does not separate customers from each other. OWE (RFC 8110, marketed by the Wi-Fi Alliance as Enhanced Open) addresses this specific gap by providing per-session encryption even without authentication, which is why OWE is the right answer for truly open guest networks.
+OWE is a better fit for truly public networks because it gives each session its own encryption without requiring a shared password. That makes it stronger than a fully open guest network.
 
-### 5.4 "Captive portal login = access control"
+### 5.4 “Captive portal login means access control”
 
-Mostly theatre. A captive portal is an HTTP redirect layer. It does not encrypt the wireless medium, does not prevent a second device on the same open network from seeing the researcher's device on the L2 segment, and does not provide the kind of per-session isolation OWE does. Captive portals have a real role for terms-of-service acknowledgement and for session accounting, but framing them as a security mechanism overstates what they do. Apple's private Wi-Fi address documentation implicitly acknowledges this by defaulting to the rotating private address on weak or open networks.
+A captive portal mostly controls web access, not wireless security. It can be useful for terms of service or session tracking, but it does not encrypt the wireless connection by itself. Users may feel safer after seeing a login page, but the actual network may still be open underneath.
 
-### 5.5 "My MAC address is private"
+### 5.5 “My MAC address is private”
 
-Only if the device is configured right. Apple and Google both now default to randomized MAC addressing, but the defaults have not always been on, the feature can be turned off per-SSID, and non-mobile devices (many laptops, most IoT, any device older than a handful of years) do not randomize. Any device that still emits its factory MAC in probe requests or in an association exchange is individually trackable across networks and across time. The project's probing-MAC analysis quantifies how much of this is still happening at the two sites.
-
----
+MAC randomization helps, but it is not perfect. It can be turned off, older devices may not support it and some devices still leak identity through services like mDNS or Bluetooth. A private MAC address does not help much if the device name is still being broadcast.
 
 ## 6. Access Control Posture
 
-Observed authentication and access control models across both sites, ranked from weakest to strongest:
+The weakest model observed was an open network with no portal and no encryption. OneWorld Cafe fell into this category because the guest network had no WPA, no OWE and no captive portal.
 
-1. **Open, no portal.** Zero authentication, zero wireless-medium encryption. Visible residential and some SMB networks fall here.
-2. **Open + captive portal.** Authentication theatre at the web layer. Wireless medium still unencrypted. Common at the coffee shop guest SSID.
-3. **WPA2-Personal shared PSK.** Encryption of the wireless medium for anyone who knows the PSK; no user isolation among people who share the PSK.
-4. **OWE / Enhanced Open (WPA3).** Encryption of the wireless medium with per-session keys, no authentication. This is the right baseline for truly public guest networks; RFC 8110 specifies the Diffie-Hellman exchange that makes it work, and the Wi-Fi Alliance's Enhanced Open certification productizes it.
-5. **WPA2-Enterprise / WPA3-Enterprise.** Per-user or per-device credentials via 802.1X. This is what `eduroam` uses and what campus SSIDs should look like.
+The next model is an open network with a captive portal. WSU Guest fit here because the wireless medium was still open, even though users had to pass through a portal. This is better for terms of service, but it is not strong wireless security.
 
-Location A is expected to land mostly in category 5 with category 2 for the guest SSID. Location B is expected to land in category 2 or 3. Fill this section in against the actual `data/wifi_inventory.csv` after visits.
+WPA2 Personal is stronger because it encrypts the wireless medium for people who know the password. The weakness is that everyone using the same password may still share the same local network.
 
----
+OWE or Enhanced Open is better for public guest networks because it gives users encrypted sessions without needing a password. WPA2 Enterprise or WPA3 Enterprise is the strongest model because it uses individual credentials through 802.1X.
 
-## 7. Cross-Cutting Observations
+The SPARK had the strongest network in this study through eduroam. OneWorld Cafe had the weakest main guest network because it was fully open and had no visible access control.
 
-To be populated after visits. Candidate items:
+## 7. Cross Cutting Observations
 
-- rate of 5 GHz vs 2.4 GHz use at each site (older 2.4 GHz-only clients are a predictor for legacy security postures)
-- OUI distribution in residential noise around the coffee shop site (does one ISP dominate?)
-- whether PMF is advertised at all on any SSID (PMF protects against deauth/disassoc injection)
-- whether legacy encryption (WEP, WPA2-TKIP) appears anywhere (would be genuinely surprising)
-- whether any enterprise SSIDs are announcing weaker EAP methods in their RSN IE
+The SPARK used a mix of 2.4 GHz, 5 GHz and 6 GHz, which fits an enterprise campus environment. The 2.4 GHz band supported wider coverage and older devices, while 5 GHz and 6 GHz supported newer capacity. OneWorld Cafe mainly used 5 GHz and 2.4 GHz with no 6 GHz observed.
+
+PMF was only strong on eduroam at The SPARK. WSU Guest and OneWorld Cafe both had PMF disabled, which means deauthentication and disassociation frames are not protected. That matters because those frames can be abused if an attacker is in radio range.
+
+No WEP, WPA TKIP or WPA2 TKIP was observed at either location. That is a good sign because those older security methods are outdated and should not be used anymore.
+
+The infrastructure contrast was clear. The SPARK used an enterprise style campus setup, while OneWorld Cafe used capable small business hardware but left the guest network open. The strongest operator finding is that OneWorld likely had the hardware to do better but did not configure it that way.
+
+Bluetooth patterns were also different between the two locations. WSU had fixed institutional devices that created a steady BLE baseline, while OneWorld had consumer IoT devices like Govee lights. These persistent devices can be tracked across visits if someone is scanning nearby.
+
+My own device name leaked through both WiFi and Bluetooth. The MacBook name appeared through mDNS on the open WiFi network and through BLE advertisements. This shows that private MAC addresses are not enough if the device still exposes its name through other services.

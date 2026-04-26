@@ -1,7 +1,4 @@
 # Hardening Recommendations
-
-Every recommendation below is traceable either to a specific observation in `docs/findings.md`, a specific authoritative source, or both. Generic "use strong passwords" items are left out on purpose.
-
 ---
 
 ## 1. For Network Operators
@@ -77,33 +74,3 @@ Specifically: do not install apps over an untrusted network unless the store use
 NSA guidance recommends telling the device to forget the public network after using it, and deleting other unused networks from the device. This prevents the device from silently re-associating with a same-named SSID in some future location.
 
 ---
-
-## 3. Priority Matrix
-
-Not every recommendation is equally urgent. This matrix ranks them by impact against effort.
-
-| Recommendation | Audience | Impact | Effort |
-|---|---|---|---|
-| Enable OWE on guest networks | Operator | High | Medium |
-| Enable PMF = required | Operator | High | Low |
-| Guest VLAN + client isolation | Operator | High | Low |
-| Move to WPA3 where supported | Operator | High | Medium |
-| Retire hidden SSIDs as security | Operator | Low | Low |
-| Keep private MAC addressing on | User | Medium | Zero |
-| Disable Wi-Fi auto-join | User | Medium | Low |
-| Disable Bluetooth when unused | User | Medium | Zero |
-| Rename Bluetooth devices | User | Low | Zero |
-| Use VPN on truly open networks | User | Medium | Low |
-
-Zero-effort user items are the highest ROI in the entire table and are where public messaging should focus.
-
----
-
-## 4. What This Section Does Not Recommend
-
-For the interview, a few things worth being able to defend *against*:
-
-- **"Never use public Wi-Fi."** Overbroad. Contradicts FTC consumer guidance. Usable public Wi-Fi is a real public good.
-- **"Use a VPN always, everywhere, for everything."** VPNs move the trust boundary; they do not eliminate it. On an HTTPS site on a WPA3-Enterprise campus network, a consumer VPN adds nothing and sometimes breaks things.
-- **"Hide your SSID."** Not a security control; see 1.7.
-- **"Use MAC filtering."** Trivially bypassed by spoofing the MAC. Also broken by everyone's randomized MACs now.

@@ -1,6 +1,37 @@
 visit_id,ssid,bssid_oui,band,channel,rssi_dbm,security,pmf,captive_portal_observed,hidden_ssid,notes
-LA-V1,eduroam,00:00:00,5,36,-55,WPA2-Enterprise,required,false,false,placeholder row replace with real observation
-LA-V1,WSU-Guest,00:00:00,5,36,-58,Open,disabled,true,false,placeholder row replace with real observation
-LA-V1,WSU,00:00:00,5,149,-62,WPA2-Enterprise,capable,false,false,placeholder row replace with real observation
-LB-V1,CafeGuest,00:00:00,2.4,6,-47,Open,disabled,true,false,placeholder row replace with real observation
-LB-V1,<hidden>,00:00:00,2.4,11,-78,Unknown,unknown,false,true,placeholder row replace with real observation
+LA-V1,WSU Guest,b4:0c:25,5,149,-69,Open,disabled,true,false,WSU campus guest network; SPARK; Palo Alto Networks gateway (b4:0c:25) at 10.109.223.254; 802.11ac; 20MHz; Security None; captive portal over HTTP (not HTTPS — browser showed not secure); SNR -69/-100 dBm; own device MAC randomized confirmed
+LA-V1,<redacted-macos>,unknown,2.4,1,,WPA2-Personal,unknown,false,false,neighboring or WSU network; 802.11b/g/n/ac/ax (WiFi 6); 20MHz
+LA-V1,<redacted-macos>,unknown,2.4,1,,Open,disabled,false,false,neighboring open network; 802.11b/g/n; 20MHz
+LA-V1,<redacted-macos>,unknown,2.4,6,,Open,disabled,false,false,neighboring open network; 802.11g/n; 20MHz
+LA-V1,<redacted-macos>,unknown,5,149,-64,Open,disabled,false,false,second open network on ch149; 802.11a/n/ac; 20MHz; co-channel with connected AP
+LA-V1,eduroam,b4:0c:25,5,149,,WPA2-Enterprise,required,false,false,WSU eduroam; same Palo Alto gateway; 802.11a/n/ac/ax (WiFi 6); 20MHz; enterprise 802.1X auth; co-located with WSU Guest on same AP
+LA-V1,eduroam,unknown,2.4,6,,WPA2-Enterprise,required,false,false,WSU eduroam 2.4GHz band; 802.11g/n; 20MHz
+LA-V1,<redacted-macos>,unknown,2.4,11,,WPA2-Personal,unknown,false,false,neighboring or WSU network; 802.11b/g/n/ax (WiFi 6); 20MHz
+LA-V1,<redacted-macos>,unknown,6,69,,Unknown,unknown,false,false,WiFi 6E network (802.11ax on 6GHz); WSU infrastructure likely; security not reported by macOS — possibly OWE; cutting-edge deployment
+LA-V1,<redacted-macos>,unknown,2.4,6,,WPA2-Enterprise,required,false,false,second enterprise network on ch6; 802.11g/n; likely WSU or eduroam variant
+LA-V2,WSU Guest,b4:0c:25,5,149,-66,Open,disabled,true,false,WSU Guest same AP as LA-V1; signal improved -69 to -66 dBm; captive portal HTTP confirmed in LA-V1; Palo Alto gateway; 802.11ac; 20MHz
+LA-V2,eduroam,b4:0c:25,2.4,6,,WPA2-Enterprise,required,false,false,eduroam 2.4GHz; 802.11g/n; 20MHz; same as LA-V1
+LA-V2,<redacted-macos>,unknown,2.4,6,,Open,disabled,false,false,open network on ch6; 802.11g/n; 20MHz
+LA-V2,<redacted-macos>,unknown,5,149,-65,Open,disabled,false,false,second open network on ch149; 802.11a/n/ac; 20MHz; -65 dBm; same as LA-V1
+LA-V2,eduroam,b4:0c:25,2.4,6,,WPA2-Enterprise,required,false,false,second enterprise on ch6; 802.11g/n; 20MHz; likely second eduroam BSSID
+LA-V2,<redacted-macos>,unknown,2.4,8,,WPA2-Personal,unknown,false,false,new vs LA-V1; 802.11b/g/n/ac; 20MHz; not present in first visit
+LA-V2,eduroam,b4:0c:25,5,149,,WPA2-Enterprise,required,false,false,eduroam 5GHz WiFi 6; 802.11a/n/ac/ax; 20MHz
+LA-V2,<redacted-macos>,unknown,6,133,,Unknown,unknown,false,false,WiFi 6E on 6GHz ch133 (was ch69 in LA-V1); 802.11ax; dynamic channel assignment observed across visits
+LA-V2,eduroam,b4:0c:25,5,149,,WPA2-Enterprise,required,false,false,third enterprise AP on ch149; 802.11a/n/ac/ax; 20MHz; increased enterprise coverage vs LA-V1
+LB-V1,oneworldcafe-guest,b8:69:f4,5,36,-64,Open,disabled,false,false,OneWorld Cafe primary guest network; 802.11ac; 40MHz; Security None (no WPA no OWE); SNR -64/-97 dBm; no captive portal; own device MAC rotating private address confirmed
+LB-V1,<redacted-macos>,unknown,2.4,3,,WPA2-Personal,unknown,false,false,neighboring network; SSID redacted by macOS 15 privacy; 802.11b/g/n; 40MHz
+LB-V1,<redacted-macos>,unknown,5,108,,Open,disabled,false,false,neighboring open network; SSID redacted by macOS 15 privacy; 802.11a/n; 20MHz; no encryption
+LB-V1,<redacted-macos>,unknown,5,149,,WPA2-Personal,unknown,false,false,neighboring network; SSID redacted by macOS 15 privacy; 802.11a/n/ac; 80MHz
+LB-V1,<redacted-macos>,unknown,5,36,,WPA2-Personal,unknown,false,false,neighboring network on same channel as guest AP; SSID redacted by macOS 15 privacy; 802.11a/n/ac; 80MHz
+LB-V1,<redacted-macos>,unknown,2.4,11,,Open,disabled,false,false,neighboring open network; SSID redacted by macOS 15 privacy; 802.11b/g/n/ac; 20MHz; no encryption
+LB-V1,<redacted-macos>,unknown,2.4,1,,WPA2-Personal,unknown,false,false,neighboring network; SSID redacted by macOS 15 privacy; 802.11b/g/n; 20MHz
+LB-V1,<redacted-macos>,unknown,5,44,,Open,disabled,false,false,neighboring open network; SSID redacted by macOS 15 privacy; 802.11a/n/ac; 40MHz; no encryption
+LB-V1,<redacted-macos>,unknown,5,153,,WPA2-Personal,unknown,false,false,neighboring network; SSID redacted by macOS 15 privacy; 802.11a/n/ac; 80MHz
+LB-V2,oneworldcafe-guest,b8:69:f4,5,36,-59,Open,disabled,false,false,same AP as LB-V1; signal improved -64 to -59 dBm; Security None unchanged; 802.11ac; 40MHz
+LB-V2,<redacted-macos>,unknown,2.4,11,,WPA2-Personal,unknown,false,false,neighboring network; SSID redacted by macOS 15 privacy; 802.11b/g/n; 20MHz
+LB-V2,<redacted-macos>,unknown,5,149,,WPA2-Personal,unknown,false,false,neighboring network; SSID redacted by macOS 15 privacy; 802.11a/n/ac; 80MHz; same as LB-V1
+LB-V2,<redacted-macos>,unknown,5,44,,Open,disabled,false,false,neighboring open network; SSID redacted by macOS 15 privacy; 802.11a/n/ac; 40MHz; also present in LB-V1
+LB-V2,<redacted-macos>,unknown,2.4,11,,Open,disabled,false,false,neighboring open network; SSID redacted by macOS 15 privacy; 802.11b/g/n/ac; 20MHz; new vs LB-V1
+LB-V2,<redacted-macos>,unknown,2.4,11,,WPA2-Personal,unknown,false,false,neighboring network; SSID redacted by macOS 15 privacy; 802.11b/g/n; 20MHz; third network on ch11 — channel congestion noted
+LB-V2,<redacted-macos>,unknown,5,153,,WPA2-Personal,unknown,false,false,neighboring network; SSID redacted by macOS 15 privacy; 802.11a/n/ac; 80MHz; same as LB-V1
+LB-V2,<redacted-macos>,unknown,2.4,1,,WPA2-Personal,unknown,false,false,neighboring network; SSID redacted by macOS 15 privacy; 802.11g/n/ac; 40MHz; same as LB-V1
